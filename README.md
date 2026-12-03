@@ -145,6 +145,29 @@ dist64/
 
 运行：`WebsiteBlockerBackend.exe -start`，停止：`WebsiteBlockerBackend.exe -stop`。
 
+## 持续集成（GitHub Actions）
+
+工作流：[.github/workflows/build.yml](.github/workflows/build.yml)，在 `windows-latest` 上使用 Python 3.11 分别构建 **x64 / x86** 两套产物。
+
+触发方式：
+
+- 手动触发（`workflow_dispatch`）
+- 推送 `v*` 标签
+- 向 `main` 提交 Pull Request
+
+构建产物（artifact）：
+
+- `WebsiteBlockerBackend-win-x64`
+- `WebsiteBlockerBackend-win-x86`
+
+使用 GitHub CLI 触发并下载：
+
+```bash
+gh workflow run build.yml
+gh run list --workflow=build.yml
+gh run download <run-id> -n WebsiteBlockerBackend-win-x64
+```
+
 ## 许可证
 
 GPL 3.0，详见 [LICENSE.txt](LICENSE.txt)。
